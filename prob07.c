@@ -15,9 +15,7 @@ void display(void){
     fila = joinf(fila, ochenta);
     fila = joinf(fila, dosse);
 
-    
+    interpreter(fila); 
     freefig(blackSquare);
-    freefig(cero);
-    freefig(nov);
     freefig(fila);
 }
