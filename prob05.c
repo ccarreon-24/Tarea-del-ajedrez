@@ -28,7 +28,7 @@ void display(void){
     freefig(bknight);
     freefig(bbishop);
     freefig(bqueen);
-    freefig(bknight);
+    freefig(bking);
 
     freefig(c1);
     freefig(c2);
