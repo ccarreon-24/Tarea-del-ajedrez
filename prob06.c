@@ -25,13 +25,14 @@ void display(void){
     filablanca = joinf(filablanca, bandkn);
     filablanca = joinf(filablanca, wandr);
 
-    char** peonesblancos = repeatH(joinf(whiteSquare, blackSquare), 4);
 
+    char** peonesblancos = joinf(wandp, bandp);
+    char** filapb = repeatH(peonesblancos, 4);
 
-    interpreter(up(peonesblancos, filablanca));
+    char** filaoscura = up(reverse(filablanca), reverse(filapb));
+
+    interpreter(up(filaoscura, up(filapb, filablanca)));
 
     freefig(blackSquare);
-    freefig(wandp);
-    freefig(bandp);
     freefig(filablanca);
 }
