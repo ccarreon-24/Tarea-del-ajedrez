@@ -25,7 +25,10 @@ void display(void){
     filablanca = joinf(filablanca, bandkn);
     filablanca = joinf(filablanca, wandr);
 
-    interpreter(filablanca);
+    char** peonesblancos = repeatH(joinf(whiteSquare, blackSquare), 4);
+
+
+    interpreter(up(peonesblancos, filablanca));
 
     freefig(blackSquare);
     freefig(wandp);
