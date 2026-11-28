@@ -1,7 +1,7 @@
 #include "chess.h"
 #include "figures.h"
 #include <stdlib.h>
-#include "free.h"
+#include "aux.h"
 
 void display(void){
     char** blackSquare = reverse(whiteSquare);
@@ -17,12 +17,18 @@ void display(void){
     char** wandp = superImpose(pawn, whiteSquare);
     char** bandp = superImpose(pawn, blackSquare);
 
-    char** filapeonesblancos = repeatH(join(wandp, bandp), 4);
+    char** filablanca = joinf(bandr, wandkn);
+    filablanca = joinf(filablanca, bandb);
+    filablanca = joinf(filablanca, wandq);
+    filablanca = joinf(filablanca, bandk);
+    filablanca = joinf(filablanca, wandb);
+    filablanca = joinf(filablanca, bandkn);
+    filablanca = joinf(filablanca, wandr);
 
-    char** whiteandblack = repeatH(join(whiteSquare, blackSquare), 4);
+    interpreter(filablanca);
 
-    char** blackandwhite = repeatH(join(blackSquare, whiteSquare), 4);
-
-    char** filapeonesnegros = reverse(filapeonesblancos);
-
+    freefig(blackSquare);
+    freefig(wandp);
+    freefig(bandp);
+    freefig(filablanca);
 }
