@@ -21,7 +21,15 @@ void display(void){
     char** c7 = superImpose(bknight, blackSquare);
     char** c8 = superImpose(brook, whiteSquare);
 
-    interpreter(join(c1, join(c2, join(c3, join(c4, join(c5, join(c6, join(c7, c8))))))));
+    char** j1 = join(c1, c2);
+    char** j2 = join(j1, c3);
+    char** j3 = join(j2, c4);
+    char** j4 = join(j3, c5);
+    char** j5 = join(j4, c6);
+    char** j6 = join(j5, c7);
+    char** j7 = join(j6, c8);
+    
+    interpreter(j7);
 
     freefig(blackSquare);
     freefig(brook);
@@ -38,4 +46,12 @@ void display(void){
     freefig(c6);
     freefig(c7);
     freefig(c8);
+
+    freefig(j1);
+    freefig(j2);
+    freefig(j3);
+    freefig(j4);
+    freefig(j5);
+    freefig(j6);
+    freefig(j7);
 }
