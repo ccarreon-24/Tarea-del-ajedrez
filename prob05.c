@@ -4,20 +4,38 @@
 #include "free.h"
 
 void display(void){
-   char** blackSquare = reverse(whiteSquare);
-    char** filabw = repeatH(join(blackSquare, whiteSquare), 4);
+    char** blackSquare = reverse(whiteSquare);
 
-    filabw[0] = superImpose(reverse(rook), filabw[0]);
-    filabw[1] = superImpose(reverse(knight), filabw[1]);
-    filabw[2] = superImpose(reverse(bishop), filabw[2]);
-    filabw[3] = superImpose(reverse(queen), filabw[3]);
-    filabw[4] = superImpose(reverse(king), filabw[4]);
-    filabw[5] = superImpose(reverse(bishop), filabw[5]);
-    filabw[6] = superImpose(reverse(knight), filabw[6]);
-    filabw[7] = superImpose(reverse(rook), filabw[7]);
+    char** brook = reverse(rook);
+    char** bknight = reverse(knight);
+    char** bbishop = reverse(bishop);
+    char** bqueen  = reverse(queen);
+    char** bking   = reverse(king);
 
-    interpreter(filabw);
+    char** c1 = superImpose(brook, blackSquare);
+    char** c2 = superImpose(bknight, whiteSquare);
+    char** c3 = superImpose(bbishop, blackSquare);
+    char** c4 = superImpose(bqueen, whiteSquare);
+    char** c5 = superImpose(bking, blackSquare);
+    char** c6 = superImpose(bbishop, whiteSquare);
+    char** c7 = superImpose(bknight, blackSquare);
+    char** c8 = superImpose(brook, whiteSquare);
+
+    interpreter(join(c1, join(c2, join(c3, join(c4, join(c5, join(c6, join(c7, c8))))))));
 
     freefig(blackSquare);
-    freefig(filabw);
+    freefig(brook);
+    freefig(bknight);
+    freefig(bbishop);
+    freefig(bqueen);
+    freefig(bknight);
+
+    freefig(c1);
+    freefig(c2);
+    freefig(c3);
+    freefig(c4);
+    freefig(c5);
+    freefig(c6);
+    freefig(c7);
+    freefig(c8);
 }
