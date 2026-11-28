@@ -11,9 +11,9 @@ void display(void){
     char** ochenta = rotateL(reverse(nov));
     char** dosse = rotateR(reverse(cero));
     
-    char** fila = joinf(cero, nov);
-    fila = joinf(fila, ochenta);
-    fila = joinf(fila, dosse);
+    char** s1 = joinf(nov, cero);
+    char** s2 = joinf(ochenta, dosse);
+    char** fila = upf(s1, s2);
 
     interpreter(fila); 
     freefig(blackSquare);
