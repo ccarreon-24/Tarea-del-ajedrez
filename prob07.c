@@ -7,7 +7,7 @@ void display(void){
     char** blackSquare = reverse(whiteSquare);
 
     char** cero = superImpose(rotateR(knight), blackSquare);
-    char** nov = superImpose(rotateL(knight), whiteSquare);
+    char** nov = superImpose(knight, whiteSquare);
     char** ochenta = rotateL(reverse(nov));
     char** dosse = rotateR(reverse(cero));
     
