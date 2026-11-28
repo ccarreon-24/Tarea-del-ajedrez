@@ -8,7 +8,7 @@ void display(void){
 
    char** whiteandblack = repeatH(join(whiteSquare, blackSquare), 4);
 
-   interpreter(repeatV(up(reverse(whiteandblack), whiteandblack), 1));
+   interpreter(repeatV(up(reverse(whiteandblack), whiteandblack), 2));
 
     freefig(blackSquare);
     freefig(whiteandblack);
