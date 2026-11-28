@@ -1,7 +1,7 @@
 #include "chess.h"
 #include "figures.h"
 #include <stdlib.h>
-#include "free.h"
+#include "aux.h"
 
 void display(void){
    char** blackSquare = reverse(whiteSquare);
