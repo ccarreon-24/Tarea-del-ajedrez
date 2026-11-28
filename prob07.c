@@ -8,13 +8,14 @@ void display(void){
 
     char** cero = superImpose(rotateR(knight), blackSquare);
     char** nov = superImpose(rotateL(knight), whiteSquare);
+    char** ochenta = rotateL(reverse(nov));
+    char** dosse = rotateR(reverse(cero));
+    
+    char** fila = joinf(cero, nov);
+    fila = joinf(fila, ochenta);
+    fila = joinf(fila, dosse);
 
-    char** fila = repeatHf(join(blackSquare, whiteSquare), 4);
-
-    fila[0] = *cero;
-    fila[1] = *nov;
-    interpreter(fila);
-
+    
     freefig(blackSquare);
     freefig(cero);
     freefig(nov);
