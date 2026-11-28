@@ -1,15 +1,15 @@
 #include "chess.h"
 #include "figures.h"
 #include <stdlib.h>
-#include "freefig"
+#include "free.h"
 
 void display(void){
    char** blackSquare = reverse(whiteSquare);
-   interpreter(repeatV(up(reverse(repeatH(join(whiteSquare, blackSquare), 4)), repeatH(join(whiteSquare, blackSquare), 4), 1)));
 
-   for(int i = 0; blackSquare[i]; i++)
-       free(blackSquare[i]);
+   char** whiteandblack = repeatH(join(whiteSquare, blackSquare), 4);
 
-   free(blackSquare);
+   interpreter(repeatV(up(reverse(whiteandblack), whiteandblack), 1));
 
+    freefig(blackSquare);
+    freefig(whiteandblack);
 }
