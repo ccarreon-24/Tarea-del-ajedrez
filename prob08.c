@@ -22,9 +22,11 @@ void display(void){
     f3 = upf(fourthwhite, f3);
     f3 = upf(repeatV(up(whiteSquare, blackSquare), 2), f3);
 
+    char** f4 = up(blackSquare, fourthwhite);
+    f4 = upf(repeatVf(upf(reverse(whiteSquare), reverse(blackSquare), 3)),f4);
 
-    interpreter(joinf(f1, joinf(f2, f3)));
+    interpreter(joinf(f1, joinf(f2, joinf(f3, f4))));
     freefig(blackSquare);
-    freefig(secondblack);
+    freefig(fourthwhite);
     freefig(thirdblack);
 }
