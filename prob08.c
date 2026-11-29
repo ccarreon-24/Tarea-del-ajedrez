@@ -11,11 +11,13 @@ void display(void){
     char** thirdblack = superImpose(queen, blackSquare);
     char** fourthwhite = superImpose(queen, whiteSquare);
 
-    char** f1 = repeatVf(firstwhite, 4);
+    char** f1 = up(whiteSquare, blackSquare);
+    f1 = repeatVf(f1, 3);
+    f1 = upf(firstwhite, upf(reverse(whiteSquare), f1));
+    
     interpreter(f1);
 
     freefig(blackSquare);
-    freefig(firstwhite);
     freefig(secondblack);
     freefig(thirdblack);
     freefig(fourthwhite);
