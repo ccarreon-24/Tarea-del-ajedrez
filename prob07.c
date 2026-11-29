@@ -28,7 +28,7 @@ void display(void){
      
 
     char** vacio1 = repeatHf(join(blackSquare, whiteSquare), 4);
-    vacio1 =  upf(vacio1, upf(reverse(vacio1), vacio1));
+    vacio1 =  upf(vacio1, up(reverse(vacio1), vacio1));
 
     char** vacio2 = reverse(vacio1);
 
