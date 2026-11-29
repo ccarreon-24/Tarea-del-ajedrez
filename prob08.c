@@ -16,7 +16,8 @@ void display(void){
     f1 = upf(firstwhite, upf(reverse(whiteSquare), f1));
     
     char** f2 = up(secondblack, reverse(blackSquare));
-    f2 = upf(repeatVf(upf(reverse(blackSquare), reverse(whiteSquare)), 3), f2);
+    f2 = upf(repeatVf(upf(reverse(whiteSquare), reverse(blackSquare)), 3), f2);
+
 
     interpreter(joinf(f1, f2));
     freefig(blackSquare);
