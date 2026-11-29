@@ -18,10 +18,13 @@ void display(void){
     char** f2 = up(secondblack, reverse(blackSquare));
     f2 = upf(repeatVf(upf(reverse(whiteSquare), reverse(blackSquare)), 3), f2);
 
+    char** f3 = upf(reverse(whiteSquare), up(whiteSquare, blackSquare));
+    f3 = upf(fourthwhite, f3);
+    f3 = upf(repeatV(up(whiteSquare, blackSquare), 2), f3);
 
-    interpreter(joinf(f1, f2));
+
+    interpreter(joinf(f1, joinf(f2, f3)));
     freefig(blackSquare);
     freefig(secondblack);
     freefig(thirdblack);
-    freefig(fourthwhite);
 }
