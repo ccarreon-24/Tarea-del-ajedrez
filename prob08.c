@@ -26,12 +26,12 @@ void display(void){
     f4 = upf(upf(reverse(blackSquare), thirdblack), f4);
     f4 = upf(repeatV(upf(reverse(blackSquare), reverse(whiteSquare)), 2) , f4);
 
-    char** tablero = joinf(f1, f2);
-    tablero = joinf(tablero, f3);
+    char** tablero = join(f1, f2);
+    tablero = join(tablero, f3);
     tablero = joinf(tablero, flipV(f1));
     tablero = joinf(tablero, flipV(f2));
     tablero = joinf(tablero, flipV(f3));
-    tablero = joinf(tablero, f4);
+    tablero = join(tablero, f4);
     tablero = joinf(tablero, flipV(f4));
 
     interpreter(tablero);
