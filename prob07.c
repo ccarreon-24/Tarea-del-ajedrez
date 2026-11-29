@@ -20,16 +20,18 @@ void display(void){
     p1 = join(p1, whiteSquare);
     p1 = join(p1, join(blackSquare, whiteSquare));
 
-    char** p2 = repeatH(join(whiteSquare, blackSquare), 2);
+    char** p2 = join(whiteSquare, blackSquare);
+    p2 = join(p1, whiteSquare);
     p2 = joinf(p2, s2);
-    
+    p2 = join(p2, blackSquare);
+    p2 = join(p2, join(whiteSquare, blackSquare));
+     
 
     char** vacio1 = repeatH(join(blackSquare, whiteSquare), 4);
     vacio1 =  up(vacio1, up(reverse(vacio1), vacio1));
 
     char** vacio2 = reverse(vacio1);
 
-    interpreter(upf(vacio2, upf(p1,  vacio1)));
+    interpreter(upf(vacio2, upf(p1, upf(p2, vacio1))));
     freefig(blackSquare);
-    freefig(p2);
 }
