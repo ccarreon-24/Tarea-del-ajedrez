@@ -21,7 +21,7 @@ void display(void){
     p1 = join(p1, join(blackSquare, whiteSquare));
 
     char** p2 = join(whiteSquare, blackSquare);
-    p2 = join(p1, whiteSquare);
+    p2 = join(p2, whiteSquare);
     p2 = joinf(p2, s2);
     p2 = join(p2, blackSquare);
     p2 = join(p2, join(whiteSquare, blackSquare));
