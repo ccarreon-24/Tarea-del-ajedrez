@@ -20,7 +20,7 @@ void display(void){
 
     char** vacio2 = reverse(vacio1);
 
-    interpreter(joinf(vacio1, vacio2)); 
+    interpreter(upf(vacio1, vacio2)); 
     freefig(blackSquare);
     freefig(fila);
 }
