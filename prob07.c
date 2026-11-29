@@ -13,14 +13,23 @@ void display(void){
     
     char** s1 = joinf(nov, cero);
     char** s2 = joinf(ochenta, dosse);
-    char** fila = upf(s1, s2);
+    
+    char** p1 = join(blackSquare, whiteSquare);
+    p1 = join(p1, blackSquare);
+    p1 = joinf(p1, s1);
+    p1 = join(p1, whiteSquare);
+    p1 = join(p1, join(blackSquare, whiteSquare));
+
+    char** p2 = repeatH(join(whiteSquare, blackSquare), 2);
+    p2 = joinf(p2, s2);
+    
 
     char** vacio1 = repeatH(join(blackSquare, whiteSquare), 4);
     vacio1 =  up(vacio1, up(reverse(vacio1), vacio1));
 
     char** vacio2 = reverse(vacio1);
 
-    interpreter(upf(vacio1, vacio2)); 
+    interpreter(upf(vacio1, upf(p1,  vacio2)));
     freefig(blackSquare);
-    freefig(fila);
+    freefig(p2);
 }
