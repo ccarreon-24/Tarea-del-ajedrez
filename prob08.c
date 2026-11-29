@@ -23,7 +23,7 @@ void display(void){
     f3 = upf(repeatV(up(whiteSquare, blackSquare), 2), f3);
 
     char** f4 = up(whiteSquare, blackSquare);
-    f4 = upf(reverse(blackSquare), thirdblack);
+    f4 = upf(upf(reverse(blackSquare), thirdblack), f4);
     f4 = upf(repeatV(upf(reverse(whiteSquare), reverse(blackSquare)), 2) , f4);
 
     interpreter(joinf(f1, joinf(f2, joinf(f3, f4))));
