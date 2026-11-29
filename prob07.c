@@ -29,7 +29,7 @@ void display(void){
 
     char** vacio2 = reverse(vacio1);
 
-    interpreter(upf(vacio1, upf(p1,  vacio2)));
+    interpreter(upf(vacio2, upf(p1,  vacio1)));
     freefig(blackSquare);
     freefig(p2);
 }
