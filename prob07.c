@@ -16,10 +16,11 @@ void display(void){
     char** fila = upf(s1, s2);
 
     char** vacio1 = repeatH(join(blackSquare, whiteSquare), 4);
-    vacio1 =  upf(vacio1, upf(reverse(vacio1), vacio1));
+    vacio1 =  up(vacio1, up(reverse(vacio1), vacio1));
 
     char** vacio2 = reverse(vacio1);
 
     interpreter(joinf(vacio1, vacio2)); 
     freefig(blackSquare);
+    freefig(fila);
 }
