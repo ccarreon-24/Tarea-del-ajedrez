@@ -15,7 +15,11 @@ void display(void){
     char** s2 = joinf(ochenta, dosse);
     char** fila = upf(s1, s2);
 
-    interpreter(fila); 
+    char** vacio1 = repeatH(join(blackSquare, whiteSquare), 4);
+    vacio1 =  upf(vacio1, upf(reverse(vacio1), vacio1));
+
+    char** vacio2 = reverse(vacio1);
+
+    interpreter(joinf(vacio1, vacio2)); 
     freefig(blackSquare);
-    freefig(fila);
 }
