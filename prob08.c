@@ -15,11 +15,12 @@ void display(void){
     f1 = repeatVf(f1, 3);
     f1 = upf(firstwhite, upf(reverse(whiteSquare), f1));
     
-    interpreter(f1);
+    char** f2 = up(secondblack, reverse(blackSquare));
+    f2 = upf(repeatVf(upf(reverse(blackSquare), reverse(whiteSquare)), 3), f2);
 
+    interpreter(joinf(f1, f2));
     freefig(blackSquare);
     freefig(secondblack);
     freefig(thirdblack);
     freefig(fourthwhite);
-    freefig(f1);
 }
