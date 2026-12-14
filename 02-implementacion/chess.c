@@ -78,3 +78,29 @@ char** reverse(char** fig){
     f[h] = NULL;
     return f;
 }
+
+char** join(char** a, char** b){
+    if(!*a || !*b) return NULL;
+
+    int ha, hb, wa, wb;
+    ha = geth(a);
+    hb = geth(b);
+    wa = getw(a);
+    wb = getw(b);
+
+    if(ha != hb || wa != wb) return NULL;
+
+    char** np = newIm(ha, wa + wb);
+    if(!*np) return NULL;
+
+    for(int i = 0; i < ha; i++){
+        for(int j = 0; j < wa; j++){
+            np[i][j] = a[i][j];
+        }
+        for(int j = wa; j < wb; j++){
+            np[i][j] = b[i][j];
+        }
+    }
+
+    return np;
+}
