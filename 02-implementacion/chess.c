@@ -29,7 +29,7 @@ int getw(char** fig){
 }
 
 char** newIm(int h, int w){
-    if(h < 0 || w < 0) return 0;
+    if(h <= 0 || w <= 0) return 0;
 
     char** n = malloc((h + 1) * sizeof(char*));
     if(!n) return NULL;
@@ -80,7 +80,7 @@ char** reverse(char** fig){
 }
 
 char** join(char** a, char** b){
-    if(!*a || !*b) return NULL;
+    if(!a || !*a || !b || !*b) return NULL;
 
     int ha, hb, wa, wb;
     ha = geth(a);
@@ -88,19 +88,28 @@ char** join(char** a, char** b){
     wa = getw(a);
     wb = getw(b);
 
-    if(ha != hb || wa != wb) return NULL;
+    if(ha != hb) return NULL;
 
     char** np = newIm(ha, wa + wb);
-    if(!*np) return NULL;
+    if(!np) return NULL;
 
     for(int i = 0; i < ha; i++){
         for(int j = 0; j < wa; j++){
             np[i][j] = a[i][j];
         }
-        for(int j = wa; j < wb; j++){
-            np[i][j] = b[i][j];
+        for(int j = 0; j < wb; j++){
+            np[i][wa + j] = b[i][j];
         }
     }
 
     return np;
 }
+
+char** up(char** a, char** b) { (void)a; (void)b; return NULL; }
+char** repeatH(char** fig, int n) { (void)fig; (void)n; return NULL; }
+char** repeatV(char** fig, int n) { (void)fig; (void)n; return NULL; }
+char** superImpose(char** a, char** b) { (void)a; (void)b; return NULL; }
+char** flipV(char** fig) { (void)fig; return NULL; }
+char** flipH(char** fig) { (void)fig; return NULL; }
+char** rotateR(char** fig) { (void)fig; return NULL; }
+char** rotateL(char** fig) { (void)fig; return NULL; }
