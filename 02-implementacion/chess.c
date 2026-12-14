@@ -106,7 +106,23 @@ char** join(char** a, char** b){
 }
 
 char** up(char** a, char** b) { (void)a; (void)b; return NULL; }
-char** repeatH(char** fig, int n) { (void)fig; (void)n; return NULL; }
+char** repeatH(char** fig, int n){
+    if(!fig || !*fig || n <= 0) return NULL;
+
+    int h = geth(fig);
+    int w = getw(fig);
+
+    if(h <= 0 || w <= 0) return NULL;
+
+    char** np = newIm(h, w * n);
+    if(!np) return NULL;
+
+    for(int i = 0; i < h; i++){
+        for(int j = 0; j < w * n; j++)
+            np[i][j] = fig[i][j % w];
+    }
+    return np;
+}
 char** repeatV(char** fig, int n) { (void)fig; (void)n; return NULL; }
 char** superImpose(char** a, char** b) { (void)a; (void)b; return NULL; }
 char** flipV(char** fig) { (void)fig; return NULL; }
