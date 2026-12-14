@@ -6,6 +6,8 @@
 /test_gc
 /headless
 /!chess.c
+/02-implementacion.pdf
+/.gitignore
 *.ppm
 *~
 *.swp

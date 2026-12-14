@@ -12,6 +12,41 @@ char reversechar(char c){
     }
 }
 
+int geth(char** fig){
+    if(!*fig) return 0;
+    int h = 0;
+    while(fig[h] != NULL) h++;
+
+    return h;
+}
+
+int getw(char** fig){
+    if(!*fig) return 0;
+    int w = 0;
+    while(fig[0][w] != '\0') w++;
+
+    return w;
+}
+
+char** newIm(int h, int w){
+    if(h < 0 || w < 0) return 0;
+
+    char** n = malloc((h + 1) * sizeof(char*));
+    if(!n) return NULL;
+    
+    for(int i = 0; i < h; i++){
+        n[i] = malloc((w + 1) * sizeof(char));
+        if(!n[i]){
+            for(int j = 0; j < i; j++) free(n[j]);
+            free(n);
+            return NULL;
+        }
+        n[i][w] = '\0';
+    }
+    n[h] = NULL;
+
+    return n;
+}
 
 char** reverse(char** fig){
     if(!*fig)
