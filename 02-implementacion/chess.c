@@ -105,7 +105,28 @@ char** join(char** a, char** b){
     return np;
 }
 
-char** up(char** a, char** b) { (void)a; (void)b; return NULL; }
+char** up(char** a, char** b){
+    if(!a || !*a || !b || !*b) return NULL;
+    
+    int ha = geth(a);
+    int hb = geth(b);
+    int wa = getw(a);
+    int wb = getw(b);
+
+    if(wa != wb) return NULL;
+
+    char** nuevo = newIm(ha + hb, wa);
+    if(!nuevo) return NULL;
+
+    for(int i = 0; i < ha + hb; i++){
+        if(i < hb)
+            for(int j = 0; j < wa; j++) nuevo[i][j] = a[i][j];
+        else
+            for(int j = 0; j < wa; j++) nuevo[i][j] = b[i][j];
+    }
+    return nuevo;
+}
+
 char** repeatH(char** fig, int n){
     if(!fig || !*fig || n <= 0) return NULL;
 
