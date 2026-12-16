@@ -216,7 +216,7 @@ char** flipH(char** fig){
 
     for(int i = 0; i < h; i++){
         for(int j = 0; j < w; j++){
-            nuevo[i][j] = fig[i][j - 1 - i];
+            nuevo[i][j] = fig[i][w - 1 - j];
         }
     }
     
