@@ -163,7 +163,29 @@ char** repeatV(char** fig, int n){
     
     return nuevo;
 }
-char** superImpose(char** a, char** b) { (void)a; (void)b; return NULL; }
+char** superImpose(char** a, char** b){
+    if(!a || !*a || !b || !*b) return NULL;
+
+    int ha = geth(a);
+    int hb = geth(b);
+    int wa = getw(a);
+    int wb = getw(b);
+    if(ha != hb || wa != wb) return NULL;
+
+    char** nuevo = newIm(ha, wa);
+    if(!nuevo) return NULL;
+
+    for(int i = 0; i < ha; i++){
+        for(int j = 0; j < wa; j++){
+            if(a[i][j] == ' ')
+                nuevo[i][j] = b[i][j];
+            else
+                nuevo[i][j] = a[i][j];
+        }
+    }
+
+    return nuevo;
+}
 char** flipV(char** fig) { (void)fig; return NULL; }
 char** flipH(char** fig) { (void)fig; return NULL; }
 char** rotateR(char** fig) { (void)fig; return NULL; }
