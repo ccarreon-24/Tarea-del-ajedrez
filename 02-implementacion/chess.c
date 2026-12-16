@@ -198,7 +198,7 @@ char** flipV(char** fig){
 
     for(int i = 0; i < h; i++){
         for(int j = 0; j < w; j++){
-            nuevo[i][j] = fig[h - i][j];
+            nuevo[i][j] = fig[h - i - 1][j];
         }
     }
 
