@@ -252,7 +252,7 @@ char** rotateL(char** fig){
 
     for(int i = 0; i < w; i++){
         for(int j = 0; j < h; j++){
-            nuevo[i][j] = fig[j][h - 1 - i];
+            nuevo[i][j] = fig[j][w - 1 - i];
         }
     }
 
