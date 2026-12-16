@@ -1,0 +1,10 @@
+*.o
+*.d
+*.pdf
+/ejemplo
+/test_chess
+/test_gc
+/headless
+*.ppm
+*~
+*.swp
