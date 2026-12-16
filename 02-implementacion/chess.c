@@ -204,6 +204,23 @@ char** flipV(char** fig){
 
     return nuevo;
 }
-char** flipH(char** fig) { (void)fig; return NULL; }
+char** flipH(char** fig){
+    if(!fig || !*fig) return NULL;
+    
+    int h = geth(fig);
+    int w = getw(fig);
+    if(h <= 0 || w <= 0) return NULL;
+
+    char** nuevo = newIm(h, w);
+    if(!nuevo) return NULL;
+
+    for(int i = 0; i < h; i++){
+        for(int j = 0; j < w; j++){
+            nuevo[i][j] = fig[i][j - 1 - i];
+        }
+    }
+    
+    return nuevo;
+}
 char** rotateR(char** fig) { (void)fig; return NULL; }
 char** rotateL(char** fig) { (void)fig; return NULL; }
