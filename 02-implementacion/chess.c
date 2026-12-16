@@ -29,17 +29,17 @@ int getw(char** fig){
 }
 
 char** newIm(int h, int w){
-    if(h <= 0 || w <= 0) return 0;
+    if(h <= 0 || w <= 0) abort();
 
     char** n = malloc((h + 1) * sizeof(char*));
-    if(!n) return NULL;
+    if(!n) abort();
     
     for(int i = 0; i < h; i++){
         n[i] = malloc((w + 1) * sizeof(char));
         if(!n[i]){
             for(int j = 0; j < i; j++) free(n[j]);
             free(n);
-            return NULL;
+            abort();
         }
         n[i][w] = '\0';
     }
@@ -49,38 +49,23 @@ char** newIm(int h, int w){
 }
 
 char** reverse(char** fig){
-    if(!*fig)
-        return NULL;
-    
-    int h = 0;
-    while(fig[h] != NULL) h++;
+    if(!fig || !*fig) abort();
 
-    int w = 0;
-    while(fig[0][w] != '\0') w++;
+    int h = geth(fig);
+    int w = getw(fig);
+    if(h <= 0 || w <= 0) abort();
 
-    char** f = malloc((h + 1) * sizeof(char*));
-    if(!f) return NULL;
+    char** nuevo = newIm(h, w);
 
     for(int i = 0; i < h; i++){
-        f[i] = malloc((w + 1) * sizeof(char));
-        if(!f[i]){
-            for(int j = 0; j < i; j++) free(f[j]);
-            free(f);
-            return NULL;
-        }
-        
-        for(int j = 0; j < w; j++){
-            f[i][j] = reversechar(fig[i][j]);
-        }
-        f[i][w] = '\0';
+        for(int j = 0; j < w; j++) nuevo[i][j] = reversechar(fig[i][j]);
     }
 
-    f[h] = NULL;
-    return f;
+    return nuevo;
 }
 
 char** join(char** a, char** b){
-    if(!a || !*a || !b || !*b) return NULL;
+    if(!a || !*a || !b || !*b) abort();
 
     int ha, hb, wa, wb;
     ha = geth(a);
@@ -88,35 +73,33 @@ char** join(char** a, char** b){
     wa = getw(a);
     wb = getw(b);
 
-    if(ha != hb) return NULL;
+    if(ha != hb) abort();
 
-    char** np = newIm(ha, wa + wb);
-    if(!np) return NULL;
+    char** nuevo = newIm(ha, wa + wb);
 
     for(int i = 0; i < ha; i++){
         for(int j = 0; j < wa; j++){
-            np[i][j] = a[i][j];
+            nuevo[i][j] = a[i][j];
         }
         for(int j = 0; j < wb; j++){
-            np[i][wa + j] = b[i][j];
+            nuevo[i][wa + j] = b[i][j];
         }
     }
 
-    return np;
+    return nuevo;
 }
 
 char** up(char** a, char** b){
-    if(!a || !*a || !b || !*b) return NULL;
+    if(!a || !*a || !b || !*b) abort();
     
     int ha = geth(a);
     int hb = geth(b);
     int wa = getw(a);
     int wb = getw(b);
 
-    if(wa != wb) return NULL;
+    if(wa != wb) abort();
 
     char** nuevo = newIm(ha + hb, wa);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < ha + hb; i++){
         if(i < ha)
@@ -128,32 +111,30 @@ char** up(char** a, char** b){
 }
 
 char** repeatH(char** fig, int n){
-    if(!fig || !*fig || n <= 0) return NULL;
+    if(!fig || !*fig || n <= 0) abort();
 
     int h = geth(fig);
     int w = getw(fig);
 
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
-    char** np = newIm(h, w * n);
-    if(!np) return NULL;
+    char** nuevo = newIm(h, w * n);
 
     for(int i = 0; i < h; i++){
         for(int j = 0; j < w * n; j++)
-            np[i][j] = fig[i][j % w];
+            nuevo[i][j] = fig[i][j % w];
     }
-    return np;
+    return nuevo;
 }
 char** repeatV(char** fig, int n){
-    if(!fig || !*fig || n <= 0) return NULL;
+    if(!fig || !*fig || n <= 0) abort();
 
     int h = geth(fig);
     int w = getw(fig);
 
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
     char** nuevo = newIm(h * n, w);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < h * n; i++){
         for(int j = 0; j < w; j++){
@@ -164,16 +145,15 @@ char** repeatV(char** fig, int n){
     return nuevo;
 }
 char** superImpose(char** a, char** b){
-    if(!a || !*a || !b || !*b) return NULL;
+    if(!a || !*a || !b || !*b) abort();
 
     int ha = geth(a);
     int hb = geth(b);
     int wa = getw(a);
     int wb = getw(b);
-    if(ha != hb || wa != wb) return NULL;
+    if(ha != hb || wa != wb) abort();
 
     char** nuevo = newIm(ha, wa);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < ha; i++){
         for(int j = 0; j < wa; j++){
@@ -187,14 +167,13 @@ char** superImpose(char** a, char** b){
     return nuevo;
 }
 char** flipV(char** fig){
-    if(!fig || !*fig) return NULL;
+    if(!fig || !*fig) abort();
 
     int h = geth(fig);
     int w = getw(fig);
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
     char** nuevo = newIm(h, w);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < h; i++){
         for(int j = 0; j < w; j++){
@@ -205,14 +184,13 @@ char** flipV(char** fig){
     return nuevo;
 }
 char** flipH(char** fig){
-    if(!fig || !*fig) return NULL;
+    if(!fig || !*fig) abort();
     
     int h = geth(fig);
     int w = getw(fig);
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
     char** nuevo = newIm(h, w);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < h; i++){
         for(int j = 0; j < w; j++){
@@ -223,14 +201,13 @@ char** flipH(char** fig){
     return nuevo;
 }
 char** rotateR(char** fig){
-    if(!fig || !*fig) return NULL;
+    if(!fig || !*fig) abort();
 
     int h = geth(fig);
     int w = getw(fig);
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
     char** nuevo = newIm(w, h);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < w; i++){
         for(int j = 0; j < h; j++){
@@ -241,14 +218,13 @@ char** rotateR(char** fig){
     return nuevo;
 }
 char** rotateL(char** fig){
-    if(!fig || !*fig) return NULL;
+    if(!fig || !*fig) abort();
 
     int h = geth(fig);
     int w = getw(fig);
-    if(h <= 0 || w <= 0) return NULL;
+    if(h <= 0 || w <= 0) abort();
 
     char** nuevo = newIm(w, h);
-    if(!nuevo) return NULL;
 
     for(int i = 0; i < w; i++){
         for(int j = 0; j < h; j++){
