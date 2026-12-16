@@ -119,10 +119,10 @@ char** up(char** a, char** b){
     if(!nuevo) return NULL;
 
     for(int i = 0; i < ha + hb; i++){
-        if(i < hb)
+        if(i < ha)
             for(int j = 0; j < wa; j++) nuevo[i][j] = a[i][j];
         else
-            for(int j = 0; j < wa; j++) nuevo[i][j] = b[i][j];
+            for(int j = 0; j < wa; j++) nuevo[i][j] = b[i - ha][j];
     }
     return nuevo;
 }
@@ -144,7 +144,25 @@ char** repeatH(char** fig, int n){
     }
     return np;
 }
-char** repeatV(char** fig, int n) { (void)fig; (void)n; return NULL; }
+char** repeatV(char** fig, int n){
+    if(!fig || !*fig || n <= 0) return NULL;
+
+    int h = geth(fig);
+    int w = getw(fig);
+
+    if(h <= 0 || w <= 0) return NULL;
+
+    char** nuevo = newIm(h * n, w);
+    if(!nuevo) return NULL;
+
+    for(int i = 0; i < h * n; i++){
+        for(int j = 0; j < w; j++){
+            nuevo[i][j] = fig[i % h][j];
+        }
+    }
+    
+    return nuevo;
+}
 char** superImpose(char** a, char** b) { (void)a; (void)b; return NULL; }
 char** flipV(char** fig) { (void)fig; return NULL; }
 char** flipH(char** fig) { (void)fig; return NULL; }
