@@ -222,5 +222,22 @@ char** flipH(char** fig){
     
     return nuevo;
 }
-char** rotateR(char** fig) { (void)fig; return NULL; }
+char** rotateR(char** fig){
+    if(!fig || !*fig) return NULL;
+
+    int h = geth(fig);
+    int w = getw(fig);
+    if(h <= 0 || w <= 0) return NULL;
+
+    char** nuevo = newIm(w, h);
+    if(!nuevo) return NULL;
+
+    for(int i = 0; i < w; i++){
+        for(int j = 0; j < h; j++){
+            nuevo[i][j] = fig[h - 1 - j][i];
+        }
+    }
+
+    return nuevo;
+}
 char** rotateL(char** fig) { (void)fig; return NULL; }
