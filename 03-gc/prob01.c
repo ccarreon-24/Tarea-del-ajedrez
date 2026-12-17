@@ -1,0 +1,12 @@
+#include "chess.h"
+#include "figures.h"
+#include "gc.h"
+#include <stdlib.h>
+
+void display(void){
+    char** blackSquare = reverse(whiteSquare);
+    interpreter(repeatH(join(whiteSquare, blackSquare), 4));
+    
+    garbageCollector();
+
+}
