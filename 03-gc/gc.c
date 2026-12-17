@@ -41,7 +41,7 @@ void registerPointerToMemory(void** pointer, void* memory){
 
     unregisterPointer(pointer);
     e->n++;
-*pointer = memory;
+    *pointer = memory;
 }
 
 void memoryAlloc(void** pointer, size_t size){
