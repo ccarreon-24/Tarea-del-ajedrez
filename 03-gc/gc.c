@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "gc1.h"
+#include "gc.h"
 
 typedef struct Memory{
     void* memory;
@@ -26,7 +26,7 @@ void unregisterPointer(void** pointer){
     if(!pointer) abort();
     
     for(Memory* e = memorylist; e; e = e->next){
-        if(e->memory == *pointer){
+        if(e->memory == *pointer && e->n > 0){
             e->n--;
             break;
         }
@@ -47,15 +47,15 @@ void registerPointerToMemory(void** pointer, void* memory){
 void memoryAlloc(void** pointer, size_t size){
     if(!pointer || !size) abort();
     Memory* e = checkedAlloc(sizeof(Memory));
-    e->memory = *pointer;
-    e->n++;
+    e->memory = checkedAlloc(size);
+    e->n = 0;
     e->next = memorylist;
     memorylist = e;
     registerPointerToMemory(pointer, e->memory);
 }
 
 void garbageCollector(void){
-    Memory* p = &memorylist;
+    Memory** p = &memorylist;
     while(*p){
         Memory* e = *p;
         if(e->n)
@@ -71,7 +71,7 @@ void garbageCollector(void){
 int countMemoryEntries(void){
     int count = 0;
     for(Memory* e = memorylist; e; e = e->next)
-        if(!e->n) count++;
+        if(e->n) count++;
     return count;
 }
 
