@@ -1,5 +1,6 @@
 #include "chess.h"
 #include "figures.h"
+#include "gc.h"
 #include <stdlib.h>
 
 char reversechar(char c){
@@ -31,21 +32,20 @@ int getw(char** fig){
 char** newIm(int h, int w){
     if(h <= 0 || w <= 0) abort();
 
-    char** n = malloc((h + 1) * sizeof(char*));
-    if(!n) abort();
-    
-    for(int i = 0; i < h; i++){
-        n[i] = malloc((w + 1) * sizeof(char));
-        if(!n[i]){
-            for(int j = 0; j < i; j++) free(n[j]);
-            free(n);
-            abort();
-        }
-        n[i][w] = '\0';
-    }
-    n[h] = NULL;
+    void* imagen = NULL;
+    memoryAlloc(&imagen, (h + 1) * sizeof(char*) + h * (w + 1));
+    char** fig = imagen;
+    char* texto = (char*)(fig + h + 1);
 
-    return n;
+    for(int i = 0; i < h; i++){
+        fig[i] = texto + i * (w + 1);
+        fig[i][w] = '\0';
+    }
+
+    fig[h] = NULL;
+    unregisterPointer(&imagen);
+
+    return fig;
 }
 
 char** reverse(char** fig){
